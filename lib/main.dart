@@ -1,0 +1,33 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'screens/add_edit_screen.dart';
+import 'screens/transaction_list_screen.dart';
+import 'providers/transaction_provider.dart';
+import 'screens/add_update_screen.dart';
+
+void main() {
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => TransactionProvider(),
+      child: const MyApp(),
+    ),
+  );
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Expense Tracker',
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const TransactionListScreen(),
+        AddEditScreen.routeName: (context) => const AddEditScreen(),
+        AddUpdateScreen.routeName: (context) => const AddUpdateScreen(),
+      },
+    );
+  }
+}
